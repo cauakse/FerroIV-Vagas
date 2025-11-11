@@ -1,0 +1,525 @@
+.container {
+  min-height: 100vh;
+  background: #f8fbff;
+  padding: 40px 20px;
+}
+
+/* Header */
+.header {
+  max-width: 1200px;
+  margin: 0 auto 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.btnCreate {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #0066ff;
+  color: white;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 102, 255, 0.3);
+}
+
+.btnCreate:hover {
+  background: #0052cc;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 102, 255, 0.4);
+}
+
+/* Lista de Vagas */
+.vagasList {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  gap: 24px;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 80px 20px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.emptyState p {
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 24px;
+}
+
+.btnCreateEmpty {
+  background: #0066ff;
+  color: white;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btnCreateEmpty:hover {
+  background: #0052cc;
+  transform: translateY(-2px);
+}
+
+/* Card de Vaga */
+.vagaCard {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.vagaCard:hover {
+  box-shadow: 0 4px 20px rgba(0, 102, 255, 0.12);
+  border-color: #0066ff;
+}
+
+.vagaHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.vagaHeader h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 6px;
+}
+
+.empresa {
+  font-size: 0.95rem;
+  color: #0066ff;
+  font-weight: 600;
+}
+
+.registro {
+  background: #e6f0ff;
+  color: #0066ff;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Informações da Vaga */
+.vagaInfo {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.infoRow {
+  display: flex;
+  gap: 8px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #1a1a1a;
+}
+
+.label {
+  font-weight: 600;
+  color: #666;
+  min-width: 140px;
+}
+
+.infoRow span:not(.label) {
+  color: #1a1a1a;
+}
+
+.remuneracao {
+  color: #0066ff !important;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* Ações */
+.vagaActions {
+  display: flex;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 2px solid #f0f0f0;
+}
+
+.btnEdit,
+.btnDelete {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btnEdit {
+  background: #e6f0ff;
+  color: #0066ff;
+}
+
+.btnEdit:hover {
+  background: #0066ff;
+  color: white;
+}
+
+.btnDelete {
+  background: #fee;
+  color: #dc2626;
+}
+
+.btnDelete:hover {
+  background: #dc2626;
+  color: white;
+}
+
+/* Modal Overlay */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  backdrop-filter: blur(4px);
+}
+
+/* Modal de Criar/Editar */
+.modal {
+  background: white;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 32px;
+  border-bottom: 2px solid #f0f0f0;
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 10;
+  border-radius: 20px 20px 0 0;
+}
+
+.modalHeader h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.btnClose {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  color: #666;
+  transition: color 0.2s ease;
+}
+
+.btnClose:hover {
+  color: #1a1a1a;
+}
+
+/* Formulário */
+.form {
+  padding: 32px;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.formGroupFull {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.formGroup label,
+.formGroupFull label {
+  font-weight: 600;
+  color: #1a1a1a;
+  font-size: 0.95rem;
+}
+
+.formGroup input,
+.formGroup select,
+.formGroupFull input,
+.formGroupFull textarea {
+  padding: 12px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  color: #1a1a1a;
+  background: white;
+}
+
+.formGroup input::placeholder,
+.formGroupFull input::placeholder,
+.formGroupFull textarea::placeholder {
+  color: #999;
+}
+
+.formGroup input:focus,
+.formGroup select:focus,
+.formGroupFull input:focus,
+.formGroupFull textarea:focus {
+  outline: none;
+  border-color: #0066ff;
+  box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+}
+
+.formGroupFull textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Ações do Modal */
+.modalActions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  padding-top: 20px;
+  border-top: 2px solid #f0f0f0;
+}
+
+.btnCancel,
+.btnSubmit {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btnCancel {
+  background: #f0f0f0;
+  color: #666;
+}
+
+.btnCancel:hover {
+  background: #e0e0e0;
+}
+
+.btnSubmit {
+  background: #0066ff;
+  color: white;
+}
+
+.btnSubmit:hover {
+  background: #0052cc;
+  transform: translateY(-1px);
+}
+
+/* Modal de Exclusão */
+.modalDelete {
+  background: white;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 480px;
+  padding: 40px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.deleteIcon {
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.modalDelete h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 16px;
+}
+
+.modalDelete p {
+  color: #1a1a1a;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.modalDelete p strong {
+  color: #0066ff;
+  font-weight: 700;
+}
+
+.warning {
+  color: #dc2626 !important;
+  font-weight: 600;
+  font-size: 0.95rem !important;
+}
+
+.deleteActions {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.btnCancelDelete,
+.btnConfirmDelete {
+  flex: 1;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btnCancelDelete {
+  background: #f0f0f0;
+  color: #666;
+}
+
+.btnCancelDelete:hover {
+  background: #e0e0e0;
+}
+
+.btnConfirmDelete {
+  background: #dc2626;
+  color: white;
+}
+
+.btnConfirmDelete:hover {
+  background: #b91c1c;
+  transform: translateY(-1px);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .title {
+    font-size: 2rem;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btnCreate {
+    justify-content: center;
+  }
+
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .vagaActions {
+    flex-direction: column;
+  }
+
+  .btnEdit,
+  .btnDelete {
+    justify-content: center;
+  }
+
+  .vagaHeader {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .deleteActions {
+    flex-direction: column;
+  }
+
+  .modal {
+    margin: 10px;
+  }
+
+  .form {
+    padding: 20px;
+  }
+
+  .modalHeader {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 20px 10px;
+  }
+
+  .title {
+    font-size: 1.75rem;
+  }
+
+  .vagaCard {
+    padding: 16px;
+  }
+
+  .vagaHeader h3 {
+    font-size: 1.1rem;
+  }
+
+  .infoRow {
+    font-size: 0.85rem;
+  }
+
+  .modalDelete {
+    padding: 24px;
+  }
+
+  .modalDelete h2 {
+    font-size: 1.5rem;
+  }
+}
