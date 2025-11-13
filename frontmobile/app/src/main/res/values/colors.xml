@@ -2,4 +2,28 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    
+    <!-- Cores principais do tema -->
+    <color name="primary">#1976D2</color>
+    <color name="primary_dark">#0D47A1</color>
+    <color name="primary_light">#BBDEFB</color>
+    <color name="accent">#FF5722</color>
+    
+    <!-- Cores de fundo -->
+    <color name="background_color">#F5F5F5</color>
+    
+    <!-- Cores de texto -->
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+    <color name="text_hint">#BDBDBD</color>
+    
+    <!-- Cores de ícones -->
+    <color name="icon_tint">#616161</color>
+    
+    <!-- Cores de tags -->
+    <color name="tag_background">#E3F2FD</color>
+    <color name="tag_text">#1565C0</color>
+    
+    <!-- Cor de salário -->
+    <color name="salary_color">#2E7D32</color>
 </resources>
